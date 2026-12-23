@@ -2,7 +2,7 @@
 
 **A simulated incident-response and threat-defence capstone investigating a ransomware-led cyber incident across enterprise IT and an industrial environment.**
 
-Operation IronLine is the final capstone project completed by Team Four for the **Girls in Security Operations Community (GiSOC) Bootcamp, TGB3.0**. The scenario centres on KanoSteel & Precision Manufacturing Ltd. (KSPM), a fictional Nigerian steel manufacturer. The project brings together phishing triage, SIEM investigation, network and memory forensics, malware analysis, threat intelligence, MITRE ATT&CK mapping, detection engineering, and security-risk assessment.
+This project investigates a simulated ransomware-led cyber incident at KanoSteel & Precision Manufacturing Ltd. (KSPM), a fictional Nigerian steel manufacturer. It brings together phishing triage, SIEM investigation, network and memory forensics, malware analysis, threat intelligence, MITRE ATT&CK mapping, detection engineering, and security-risk assessment.
 
 > **Project disclaimer:** KSPM is fictional. This repository documents a simulated case study and does not describe a real organisation or confirmed real-world breach.
 
@@ -40,7 +40,7 @@ operation-ironline/
 ├── README.md
 ├── LICENSE
 ├── report/
-│   └── GiSOC_Cohort3_Capstone_Team_Four.pdf
+│   └── Operation_IronLine_Investigation_Report.pdf
 ├── iocs/
 │   └── ironline_iocs_defanged.csv
 ├── methods/
@@ -53,7 +53,7 @@ operation-ironline/
 
 ### What each folder contains
 
-- **`report/`** — The final capstone report, containing the project narrative, investigation findings, analysis, risk assessment and remediation recommendations.
+- **`report/`** — The investigation report, containing the incident narrative, findings, analysis, risk assessment and remediation recommendations.
 - **`iocs/`** — A CSV collection of defanged indicators, including hashes, IP addresses, domains, URLs, registry artefacts, file paths and other case-related indicators. The context and verdict columns help distinguish malicious, suspicious, benign, unknown and host/reference artefacts.
 - **`methods/`** — Splunk searches, Wireshark display filters and Volatility 3 commands documented for the case, together with safe handling guidance for defanged indicators.
 - **`attack-mapping/`** — A CSV mapping observed or assessed behaviours to MITRE ATT&CK Enterprise, Mobile and ICS techniques, with an evidence/context column.
@@ -82,9 +82,7 @@ These are results and estimates from the simulated capstone scenario, not measur
 | Risk and security controls | CVSS v3.1, ISO/IEC 27001:2022, NIST Cybersecurity Framework 2.0 |
 | Detection engineering | Sigma |
 
-## Team
-
-**Team Four — GiSOC Bootcamp (TGB3.0)**
+## Project contributors
 
 - Favour Iloanya — Team Lead
 - Somtoochukwu Divine Innocent — Assistant Team Lead
