@@ -1,40 +1,99 @@
 # Operation IronLine
 
-Incident triage and threat defense report for a **simulated** ransomware incident at a fictional Nigerian steel manufacturer, KanoSteel & Precision Manufacturing Ltd. (KSPM). This is the final capstone of the **GiSOC Bootcamp (TGB3.0)**, completed by Team Four. Nothing in this repository describes a real organisation or a real breach.
+**A simulated incident-response and threat-defence capstone investigating a ransomware-led cyber incident across enterprise IT and an industrial environment.**
 
-## The scenario in short
+Operation IronLine is the final capstone project completed by Team Four for the **Girls in Security Operations Community (GiSOC) Bootcamp, TGB3.0**. The scenario centres on KanoSteel & Precision Manufacturing Ltd. (KSPM), a fictional Nigerian steel manufacturer. The project brings together phishing triage, SIEM investigation, network and memory forensics, malware analysis, threat intelligence, MITRE ATT&CK mapping, detection engineering, and security-risk assessment.
 
-1. A supplier-style phishing email reaches a procurement employee. It passes SPF, DKIM and DMARC and links to a page on a trusted cloud service.
-2. A Word document starts WannaCry on one office PC. On the same PC, a sensitive vendor file is opened, moved through outside services and securely deleted.
-3. In 2 minutes 17 seconds WannaCry spreads over SMB to the ERP server (encrypted, backups deleted) and the IT/OT plant gateway, which then calls out through Tor.
-4. In parallel, a trojanised Android app (Pegasus) targets plant supervisors' passwords and SMS codes.
-5. The plant controllers were not reached: Modbus polling stayed read-only. The estimated downtime cost is 18 million naira per hour.
+> **Project disclaimer:** KSPM is fictional. This repository documents a simulated case study and does not describe a real organisation or confirmed real-world breach.
 
-## What is in this repository
+## Incident scenario and narrative timeline
 
-| Folder | Contents |
+The following sequence is the scenario's reconstructed narrative. The investigation draws on multiple artefact sets—including email evidence, SIEM exports, packet-capture analysis, endpoint and memory artefacts, and Android application analysis. These sources do not all represent one continuous telemetry stream. The timeline is retained to explain the scenario and connect the investigation's separate evidence strands; individual findings should be read with their stated evidence sources and confidence.
+
+1. A supplier-style phishing email reaches a procurement employee. The message passes SPF, DKIM and DMARC checks, but those authentication results do not establish that its content or links are safe. It contains links hosted on a trusted cloud service.
+2. A Word document starts WannaCry on an office workstation. Separately, artefacts recovered from that workstation indicate that a sensitive vendor file was opened, archived, involved in FTP activity, and targeted by secure deletion.
+3. The scenario then follows WannaCry activity across SMB to the ERP server and the IT/OT plant gateway. The ERP server is affected by encryption and shadow-copy deletion, while the gateway is associated with an outbound Tor connection. The reported **2-minute-17-second interval** refers to the interval between the WannaCry kill-switch DNS query and the Tor relay connection; it is not presented as the total duration of the ransomware spread.
+4. In a parallel mobile investigation strand, a trojanised Android application named **Media Sync** is assessed as Pegasus/Chrysaor-related spyware based on its observed characteristics and requested permissions. The investigation considers its potential to target plant supervisors' credentials and SMS data; the attribution should not be read as independent confirmation that the application is Pegasus.
+5. The available evidence shows Modbus polling remaining read-only and does not show PLC command manipulation. This is a statement about what was observed in the analysed evidence, not proof that every controller was unreachable. The scenario estimates downtime exposure at **₦18 million per hour**.
+
+## Investigation scope
+
+The project examines several complementary evidence sources:
+
+| Investigation area | Evidence and focus |
 |---|---|
-| `report/` | The 23-page final report (PDF): executive summary, phishing triage, attack timeline, malware profiles, threat intelligence and ATT&CK mapping, governance and remediation, IoC appendix |
-| `iocs/` | Defanged indicators of compromise (hashes, IPs, domains, URLs, registry keys, files) with verdicts, as CSV |
-| `methods/` | The exact Splunk searches, Wireshark filters and Volatility 3 commands used |
-| `attack-mapping/` | MITRE ATT&CK mapping (Enterprise, Mobile and ICS) as CSV |
-| `detections/` | Example Sigma rules for the behaviours seen in the case |
+| Phishing and email analysis | Email headers, sender-domain inconsistencies, authentication results, embedded links, tracking resources and reputation checks |
+| SIEM investigation | Analysis of a 200-event export and filtering to a 25-event investigative view |
+| Network forensics | Packet-level SMB activity, exploit-related traffic and network communications |
+| Memory forensics | Process activity, command-line artefacts, network connections, registry/UserAssist data and recovered strings |
+| Malware and mobile analysis | WannaCry-related artefacts and analysis of the Media Sync Android application |
+| Threat intelligence | IOC enrichment and reputation checks using external intelligence sources |
+| Detection and attack mapping | Sigma rules and mappings to MITRE ATT&CK Enterprise, Mobile and ICS |
+| Risk and remediation | Security weaknesses, risk prioritisation, control mapping and phased remediation planning |
 
-## Skills and tools shown
+The timeline is a narrative framework for the simulated incident. Findings in the repository should be interpreted according to the evidence source and method recorded for each one; temporal proximity or inclusion in the same scenario does not, by itself, prove a common cause or actor.
 
-Phishing and email header analysis, log, packet and memory forensics (Splunk, Wireshark, Volatility 3), malware analysis (FLARE VM, REMnux, PEStudio, Regshot, MobSF), threat intelligence (VirusTotal, AbuseIPDB, AlienVault OTX), MITRE ATT&CK mapping, risk scoring with CVSS v3.1, and control mapping to ISO 27001:2022 and NIST CSF 2.0.
+## Repository structure
 
-## Headline results
+```text
+operation-ironline/
+├── README.md
+├── LICENSE
+├── report/
+│   └── GiSOC_Cohort3_Capstone_Team_Four.pdf
+├── iocs/
+│   └── ironline_iocs_defanged.csv
+├── methods/
+│   └── splunk_wireshark_volatility.md
+├── attack-mapping/
+│   └── attack_mapping.csv
+└── detections/
+    └── ironline_sigma_rules.yml
+```
 
-- 15 weaknesses scored: 3 critical, 10 high, 2 medium; worst-case exposure 2.63 billion naira.
-- A phased fix plan: 24 hours (containment), 30 days (hardening), 90 days (IT/OT segmentation and governance).
+### What each folder contains
+
+- **`report/`** — The final capstone report, containing the project narrative, investigation findings, analysis, risk assessment and remediation recommendations.
+- **`iocs/`** — A CSV collection of defanged indicators, including hashes, IP addresses, domains, URLs, registry artefacts, file paths and other case-related indicators. The context and verdict columns help distinguish malicious, suspicious, benign, unknown and host/reference artefacts.
+- **`methods/`** — Splunk searches, Wireshark display filters and Volatility 3 commands documented for the case, together with safe handling guidance for defanged indicators.
+- **`attack-mapping/`** — A CSV mapping observed or assessed behaviours to MITRE ATT&CK Enterprise, Mobile and ICS techniques, with an evidence/context column.
+- **`detections/`** — Example Sigma rules for selected Windows process and service behaviours associated with the simulated incident. The rules are marked experimental and should be validated and tuned in the target environment before operational use.
+
+## Key outcomes
+
+- The SIEM export contained **200 events**; the documented noise-filtering workflow reduced the investigative view to **25 events**.
+- The assessment identified **15 security weaknesses**: 3 critical, 10 high and 2 medium.
+- The report estimates a **worst-case financial exposure of ₦2.63 billion**.
+- The proposed remediation is phased: immediate containment actions within 24 hours, hardening within 30 days, and longer-term IT/OT segmentation and governance improvements within 90 days.
+
+These are results and estimates from the simulated capstone scenario, not measured losses from a real organisation.
+
+## Tools and technical areas
+
+| Area | Tools / frameworks |
+|---|---|
+| SIEM and log investigation | Splunk |
+| Network analysis | Wireshark |
+| Memory forensics | Volatility 3 |
+| Malware and endpoint analysis | FLARE-VM, REMnux, PEStudio, Regshot |
+| Android application analysis | MobSF |
+| Threat intelligence | VirusTotal, AbuseIPDB, AlienVault OTX |
+| Attack behaviour mapping | MITRE ATT&CK Enterprise, Mobile and ICS |
+| Risk and security controls | CVSS v3.1, ISO/IEC 27001:2022, NIST Cybersecurity Framework 2.0 |
+| Detection engineering | Sigma |
 
 ## Team
 
-Team Four, GiSOC Bootcamp (TGB3.0): Favour Iloanya (Team Lead), Somtoochukwu Divine Innocent (Assistant Team Lead), Ameera Mwale and Sasilka Garnvwa.
+**Team Four — GiSOC Bootcamp (TGB3.0)**
 
-## Safety and licence
+- Favour Iloanya — Team Lead
+- Somtoochukwu Divine Innocent — Assistant Team Lead
+- Ameera Mwale
+- Sasilka Garnvwa
 
-- No malware samples, packet captures or memory images are included.
-- Indicators are defanged. See `methods/splunk_wireshark_volatility.md` for how to refang them.
-- Code and rules: MIT licence (`LICENSE`). Documents: CC BY 4.0.
+## Safe handling and licensing
+
+- Malware samples, packet captures and memory images are not included in this repository.
+- Indicators are defanged to reduce the risk of accidental access. See `methods/splunk_wireshark_volatility.md` for the documented refanging guidance. Do not open listed URLs in a browser.
+- The Sigma rules are examples for investigation and testing; validate them against the log schema and environment where they will be deployed.
+- The repository's `LICENSE` file contains the MIT licence. The capstone report and other project documentation are identified as CC BY 4.0 in the project materials; check the applicable attribution terms before reuse.
