@@ -1,8 +1,8 @@
 # Operation IronLine
 
-**A simulated incident-response and threat-defence capstone investigating a ransomware-led cyber incident across enterprise IT and an industrial environment.**
+**A simulated incident-response and threat-defence investigation of a ransomware-led cyber incident across enterprise IT and an industrial environment.**
 
-This project investigates a simulated ransomware-led cyber incident at KanoSteel & Precision Manufacturing Ltd. (KSPM), a fictional Nigerian steel manufacturer. It brings together phishing triage, SIEM investigation, network and memory forensics, malware analysis, threat intelligence, MITRE ATT&CK mapping, detection engineering, and security-risk assessment.
+This project examines a simulated cyber incident at KanoSteel & Precision Manufacturing Ltd. (KSPM), a fictional Nigerian steel manufacturer. It brings together phishing triage, SIEM investigation, network and memory forensics, malware analysis, threat intelligence, MITRE ATT&CK mapping, detection engineering, and security-risk assessment.
 
 > **Project disclaimer:** KSPM is fictional. This repository documents a simulated case study and does not describe a real organisation or confirmed real-world breach.
 
@@ -39,8 +39,9 @@ The timeline is a narrative framework for the simulated incident. Findings in th
 operation-ironline/
 ├── README.md
 ├── LICENSE
+├── LICENSE-DOCUMENTATION
 ├── report/
-│   └── GiSOC_Cohort3_Capstone_Team_Four.pdf
+│   └── Operation_IronLine_Report.pdf
 ├── iocs/
 │   └── ironline_iocs_defanged.csv
 ├── methods/
@@ -66,7 +67,7 @@ operation-ironline/
 - The report estimates a **worst-case financial exposure of ₦2.63 billion**.
 - The proposed remediation is phased: immediate containment actions within 24 hours, hardening within 30 days, and longer-term IT/OT segmentation and governance improvements within 90 days.
 
-These are results and estimates from the simulated capstone scenario, not measured losses from a real organisation.
+These are results and estimates from the simulated case study, not measured losses from a real organisation.
 
 ## Tools and technical areas
 
@@ -89,9 +90,17 @@ These are results and estimates from the simulated capstone scenario, not measur
 - Ameera Mwale
 - Sasilka Garnvwa
 
-## Safe handling and licensing
+## Safe handling
 
 - Malware samples, packet captures and memory images are not included in this repository.
 - Indicators are defanged to reduce the risk of accidental access. See `methods/splunk_wireshark_volatility.md` for the documented refanging guidance. Do not open listed URLs in a browser.
 - The Sigma rules are examples for investigation and testing; validate them against the log schema and environment where they will be deployed.
-- The repository's `LICENSE` file contains the MIT licence. The capstone report and other project documentation are identified as CC BY 4.0 in the project materials; check the applicable attribution terms before reuse.
+
+## Licensing
+
+The repository uses two licences, with their scopes separated by file type:
+
+- **MIT License — technical artefacts:** `detections/ironline_sigma_rules.yml`, `attack-mapping/attack_mapping.csv`, and `iocs/ironline_iocs_defanged.csv`. See [LICENSE](LICENSE).
+- **CC BY 4.0 — project documentation:** this README, `methods/splunk_wireshark_volatility.md`, and `report/Operation_IronLine_Report.pdf`. You may share and adapt these materials, including commercially, provided you give appropriate attribution and indicate changes. See [LICENSE-DOCUMENTATION](LICENSE-DOCUMENTATION) and the [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/).
+
+These licences apply only to the listed project materials. Third-party materials and any content identified as belonging to another rights holder remain subject to their respective terms.
