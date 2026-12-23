@@ -40,7 +40,7 @@ operation-ironline/
 ├── README.md
 ├── LICENSE
 ├── report/
-│   └── Operation_IronLine_Investigation_Report.pdf
+│   └── GiSOC_Cohort3_Capstone_Team_Four.pdf
 ├── iocs/
 │   └── ironline_iocs_defanged.csv
 ├── methods/
