@@ -1,0 +1,84 @@
+title: Office application starts mssecsvc.exe
+status: experimental
+description: Word starting mssecsvc.exe, as seen on the procurement workstation before the WannaCry outbreak.
+author: Team Four
+date: 2026-12-23
+tags:
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+    Image|endswith: '\mssecsvc.exe'
+  condition: selection
+falsepositives:
+  - None expected
+level: high
+---
+title: WannaCry service mssecsvc2.0 installed
+status: experimental
+description: Service installation event (7045) for the WannaCry service mssecsvc2.0.
+author: Team Four
+date: 2026-12-23
+tags:
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    ServiceName: 'mssecsvc2.0'
+  condition: selection
+falsepositives:
+  - None expected
+level: high
+---
+title: Ransomware component tasksche.exe started by lsass.exe
+status: experimental
+description: tasksche.exe with the /i switch launched by lsass.exe, as seen on the ERP server.
+author: Team Four
+date: 2026-12-23
+tags:
+  - attack.execution
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\tasksche.exe'
+    ParentImage|endswith: '\lsass.exe'
+  condition: selection
+falsepositives:
+  - None expected
+level: critical
+---
+title: Shadow copies deleted quietly
+status: experimental
+description: vssadmin.exe deleting all shadow copies, a recovery-inhibiting step used before encryption.
+author: Team Four
+date: 2026-12-23
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  condition: selection
+falsepositives:
+  - Backup software or administrators removing old snapshots
+level: high

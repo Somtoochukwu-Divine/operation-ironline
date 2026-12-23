@@ -1,0 +1,43 @@
+type,indicator_defanged,context,verdict
+SHA-256,ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa,"WannaCry sample (diskpart.exe), VirusTotal 64/68",malicious
+MD5,84C82835A5D21BBCF75A61706D8AB549,WannaCry sample,malicious
+SHA-1,5FF465AFAABCF01501D1A3AB2C2E74F3A4426467,WannaCry sample,malicious
+SHA-256,BD8CDA80AAEE3E4A17E9967A1C062AC5C8E4AEFD7EAA3362F54044C2C94DB52A,"Pegasus APK Media Sync, VirusTotal 46/67",malicious
+MD5,8D4B77FA3546149F25BD17357D41FBF0,Pegasus APK,malicious
+SHA-1,7289737C1DC462726ABBE89335A7702C130BBDCC,Pegasus APK,malicious
+SHA-256,b1fb646fc2c2b9c41c82ecc466361197d3da001ee3790db8c7c3f3e6eb1509ae,Raw SMB exploit stream .149 to .138 (stream_149_to_138_raw.bin),unknown
+SHA-256,90B4AA8D6EA197E8E54C1C5BEFA2FE8CE7B9413BFE90036FA28DADDFF3DBBFCA,Phishing email file,unknown
+SHA-256,DC0230D3E44A1F66070A863574DECBEA43513A557B68AA5463CCA37E50FB2638,"notepad.exe dumped from PROC-01 memory; genuine NOTEPAD.EXE, 0/68",benign
+IP,185[.]100[.]87[.]202:9001,Tor relay contacted by OT-GW01; VirusTotal 5/92,suspicious
+IP,185[.]70[.]41[.]35 and 185[.]70[.]41[.]130 (443),"Proton AG webmail, Chrome PID 1840",benign
+IP,74[.]243[.]11[.]255,"Phishing email sending IP, Microsoft AS8075",unknown
+IP,96[.]90[.]32[.]107 (7680),"svchost.exe, Comcast; routine",benign
+Domain,iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com,"WannaCry kill switch: detect only, do not block",malicious
+Domain,klakmuf[.]com,Tracking pixel host,suspicious
+Domain,mysteryphotographer[.]com,Sender and DKIM domain,suspicious
+Domain,jwgmedia[.]com,From and Return-Path domain,unknown
+Domain,brendamurphyrealestate[.]com,Reply-To domain,unknown
+Domain,vresan[.]com,Unsubscribe domain,unknown
+Domain,gx7ekbenv2riucmf[.]onion; 57g7spgrzlojinas[.]onion; xxlvbrloxvriy2c5[.]onion; 76jdd2ir2embyv47[.]onion; cwwnhwhlz52maqm7[.]onion,Published WannaCry Tor addresses (reference),malicious
+URL,hxxp://klakmuf[.]com/ryShScQBsPYwTYK4crANvh2VQ/UX/Lm2vtyXzhNSa6jBuTtEjUW/vYYMMBck/np9yHLZgVYOMSzyxWkt0wWUL/v5/9rJdDczuoi0kHPfYYMls/rveMM7v/9XkLauGCe3DsdmaZGpOWF7TuO/7Mr7e/TLrdyig6zdx1bNzYMZx2R/vY_M/SECohm7MfXlwAF58tro5wB/e5e_rx5/C9ZeEc5zBctO8554cn4NAJcac/,Hidden tracking image,suspicious
+URL,hxxps://storage[.]googleapis[.]com/aaprwwfxuqqpnxb/fmjuzgmwwm.html#aNofbg0KpzJEjqUbcQJD/6Z/i9ow2Qhau95qD6q3llIFh/vYYMMBck/Q9CZrQbXuF1cAmqTFLu6/v5/lA4NlLQEK6ICWNfgsAr4/rveMM7v/QmDxBqWuE3iaqA3A5AtStLO6C/7Mr7e/SkKZ5H02JmFtWvZrun7B2EYg3/vY_M/Zt7jVeM0Z4PBWtJvWNXWgzPj4/e5e_rx5/xoUzFveQlji6gO85fGfpUG9/,Lure link 1,unknown
+URL,hxxps://storage[.]googleapis[.]com/aaprwwfxuqqpnxb/fmjuzgmwwm.html#rKGLmC91QRAxhcoP54Lc/n4/MkM21b6Mm8B8TM4FE89wgQyv/vYYMMBck/hvaV87CmTGj1LVBviS9TC/v5/CQ7E4O219bBgFoSo4xcWfJwR/rveMM7v/uMJjgWdTAdE0R9VVnpIopF/7Mr7e/w7eKE0NOSZ1LYjvOhsdb40j/vY_M/ucl3TCRBuww8V24FXnT7VOEe/e5e_rx5/c0BYU92LPRketDdY1oOQ3c4v/,"Lure link 2, LevelBlue Suspicious",suspicious
+URL,hxxps://i[.]imgur[.]com/Bf8zHHb.png; hxxps://i[.]imgur[.]com/X9h7W6z.png,Image resources in the email,unknown
+Email,PP6oSbAlRQT0cDZ[@]jwgmedia[.]com,From address,unknown
+Email,PP6oSbAlRQT0cDZ[@]mysteryphotographer[.]com,Sender address,unknown
+Email,alert[.]gbeypl[@]jwgmedia[.]com,Return-Path,unknown
+Email,replyto[@]brendamurphyrealestate[.]com; replyto[@]vresan[.]com,Reply-To; unsubscribe,unknown
+Registry,HKLM\SOFTWARE\WOW6432Node\WanaCrypt0r (value wd),WannaCry configuration key,reference_or_host_artifact
+Registry,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-2036-45F0-A9AB-443BCFE33D9F}\Count,"Launch records for Angry IP Scanner, Quick Crypto, Burp Suite",reference_or_host_artifact
+File path,C:\Users\supplychain\AppData\Local\Temp\mssecsvc.exe,WannaCry dropper started by WINWORD.EXE,reference_or_host_artifact
+Service,mssecsvc2.0 (Microsoft Security Center (2.0) Service),"WannaCry persistence, EventID 7045",reference_or_host_artifact
+File path,C:\Windows\tasksche.exe /i; taskdl.exe; taskse.exe; @WanaDecryptor@.exe,WannaCry components,reference_or_host_artifact
+File name,@Please_Read_Me@.txt (C:\Users\Public\Desktop); *.WNCRY; *.wnry; 00000000.pky / .eky / .res,"Ransom note, encrypted-file extension, resource and key files",reference_or_host_artifact
+Command,vssadmin.exe delete shadows /all /quiet,"Shadow copy deletion, parent tasksche.exe",reference_or_host_artifact
+Wallet,12t9YDPgwueZ9NyMgw519p7AA8isjr6SMw,WannaCry Bitcoin address,malicious
+Network,\\192.168.56.20\IPC$ ; \\172.16.99.5\IPC$,SMB tree-connect strings in the WannaCry exploit,reference_or_host_artifact
+Network,"SMB multiplex ID 81, Trans2 response STATUS_NOT_IMPLEMENTED",DoublePulsar reply pattern,reference_or_host_artifact
+File path,C:\Windows\system32\sdelete.exe,Secure-delete tool run on the vendor file,reference_or_host_artifact
+File path,C:\Users\John Doe\Documents\accountNum.zip; C:\Users\JOHNDO~1\AppData\Local\Temp\7zO4FB31F24\accountNum,Vendor archive and extracted copy,reference_or_host_artifact
+Tools,Angry IP Scanner; Quick Crypto; Burp Suite Community Edition,Dual-use tools launched on PROC-01,reference_or_host_artifact
+Android,seC.dujmehn.qdtheyt; seC.dujmehn.kiit.STKIITIuhlysu,Media Sync package and exported service,malicious

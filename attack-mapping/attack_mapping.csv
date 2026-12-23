@@ -1,0 +1,21 @@
+tactic,technique_id,technique,evidence
+Initial Access,T1566.002,Phishing: Spearphishing Link,Supplier-style email with cloud-hosted links and four mismatched sender domains
+Execution,T1204.002,User Execution: Malicious File,WINWORD.EXE starts mssecsvc.exe from the user's Temp folder
+Execution,T1059.001,Command and Scripting Interpreter: PowerShell,PowerShell session with sdelete and FTK Imager commands (memory strings)
+Persistence,T1543.003,Create or Modify System Process: Windows Service,"mssecsvc2.0 installed, EventID 7045"
+Defense Evasion,T1070.004,Indicator Removal: File Deletion,sdelete.exe run against accountNum.zip and accountNum
+Defense Evasion,T1497,Virtualization/Sandbox Evasion,Kill-switch domain lookup answered NXDOMAIN
+Discovery,T1046,Network Service Discovery,"Port 445 scans of .172, .143 and .150; Angry IP Scanner launched on the workstation"
+Lateral Movement,T1210,Exploitation of Remote Services,EternalBlue and DoublePulsar from .149 to .138 and .172
+Collection,T1005,Data from Local System,accountNum.zip opened from the user's Documents folder
+Exfiltration,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,FTP session for accountNum.zip (memory evidence)
+Exfiltration,T1567,Exfiltration Over Web Service,Chrome sessions to Proton AG addresses shortly after the file was opened
+Command and Control,T1090.003,Proxy: Multi-hop Proxy,OT gateway connects to Tor relay 185.100.87.202:9001
+Impact,T1486,Data Encrypted for Impact,tasksche.exe and .WNCRY files on the ERP server
+Impact,T1490,Inhibit System Recovery,vssadmin.exe delete shadows /all /quiet
+Mobile: Collection,T1636.004,Protected User Data: SMS Messages,Media Sync requests READ_SMS and RECEIVE_SMS
+Mobile: Collection,T1429,Audio Capture,Media Sync requests RECORD_AUDIO
+ICS: Lateral Movement,T0866,Exploitation of Remote Services,EternalBlue against the dual-homed IT/OT jump host
+ICS: Impact,T0826,Loss of Availability,HMI and login lockouts
+ICS: Impact,T0828,Loss of Productivity and Revenue,Estimated at 18 million naira per hour of downtime
+ICS: Exposure,T0855,Unauthorized Command Message,"Modbus/TCP port 502 has no authentication (exposure, not observed)"
